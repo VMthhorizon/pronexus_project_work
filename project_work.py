@@ -344,3 +344,6 @@ while True:
             break
         case _:
             print("Scelta non valida")
+
+if __name__ == "__main__":
+    main()
