@@ -26,7 +26,7 @@ def pulizia_stipendio(value):
 
 def df_cleaning_imputation():
 
-    df = merge_data().copy()
+    df = merge_data().copy().drop_duplicates()
 
     # DATA CLEANING
     df["nome"] = df["nome"].str.strip().str.lower().str.capitalize()

@@ -24,9 +24,6 @@ def load_df_to_db():
         print(f"ERRORE di connessione o scrittura: {e}")
 
 
-"""load_df_to_db()"""
-
-
 def dipendenti_reparto():
     try:
         connessione = connect_database()
