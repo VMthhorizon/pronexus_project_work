@@ -5,6 +5,21 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
 
+def _format_dept_labels(series: pd.Series) -> list[str]:
+    return [
+        (
+            "Non assegnato"
+            if pd.isna(val) or str(val).strip().lower() in {"", "nan", "none", "<na>"}
+            else (
+                str(int(float(val)))
+                if str(val).replace(".", "", 1).isdigit()
+                else str(val)
+            )
+        )
+        for val in series
+    ]
+
+
 def plot_stipendio_medio_reparto(engine: Engine, output_path: Path) -> None:
     view_name = "v_stipendio_medio_reparto"
     df = pd.read_sql(text(f"SELECT * FROM {view_name}"), engine)
@@ -14,8 +29,8 @@ def plot_stipendio_medio_reparto(engine: Engine, output_path: Path) -> None:
     if df.empty:
         return
 
-    labels = df["id_dipartimento"].astype(str)
-    values = df["stipendio_medio"].astype(float)
+    labels = _format_dept_labels(df["id_dipartimento"])
+    values = df["stipendio_medio"].astype(float).tolist()
 
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.bar(labels, values)
@@ -32,13 +47,14 @@ def plot_stipendio_medio_reparto(engine: Engine, output_path: Path) -> None:
 def plot_distribuzione_reparto(engine: Engine, output_path: Path) -> None:
     view_name = "v_distribuzione_reparto"
     df = pd.read_sql(text(f"SELECT * FROM {view_name}"), engine)
+    print("\n--- v_distribuzione_reparto ---")
     print(df.to_string(index=False))
 
     if df.empty:
         return
 
-    labels = df["id_dipartimento"].astype(str)
-    sizes = df["totale_dipendenti"].astype(int)
+    labels = _format_dept_labels(df["id_dipartimento"])
+    sizes = df["totale_dipendenti"].astype(int).tolist()
 
     fig, ax = plt.subplots(figsize=(7, 7))
     ax.pie(sizes, labels=labels, autopct="%1.1f%%", startangle=90)
@@ -59,8 +75,8 @@ def plot_assunzioni_anno(engine: Engine, output_path: Path) -> None:
     if df.empty:
         return
 
-    years = df["anno"].astype(int)
-    counts = df["totale_assunzioni"].astype(int)
+    years = df["anno"].astype(int).tolist()
+    counts = df["totale_assunzioni"].astype(int).tolist()
 
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot(years, counts, marker="o")

@@ -1,11 +1,22 @@
-import pandas as pd
-import numpy as np
 import re
-from data_extraction import merge_data
+
+import numpy as np
+import pandas as pd
+
+from src.data_extraction import extract_datasets
+
+DIPENDENTE_COLUMNS = [
+    "id_dipendente",
+    "nome",
+    "cognome",
+    "email",
+    "data_di_assunzione",
+    "stipendio",
+    "id_dipartimento",
+]
 
 
-def pulizia_stipendio(value):
-
+def pulizia_stipendio(value) -> float:
     if pd.isna(value):
         return np.nan
 
@@ -24,14 +35,23 @@ def pulizia_stipendio(value):
     return round(numero, 2)
 
 
-def df_cleaning_imputation():
+def df_cleaning_imputation() -> pd.DataFrame:
+    datasets = extract_datasets()
+    df = datasets["dipendenti"].copy().drop_duplicates()
 
-    df = merge_data().copy().drop_duplicates()
+    if df.empty:
+        print("ATTENZIONE: nessun dato dipendenti estratto.")
+        return pd.DataFrame(columns=DIPENDENTE_COLUMNS)
 
     # DATA CLEANING
-    df["nome"] = df["nome"].str.strip().str.lower().str.capitalize()
-    df["cognome"] = df["cognome"].str.strip().str.lower().str.capitalize()
-    df["email"] = df["email"].str.strip().str.lower()
+    df["id_dipendente"] = (
+        pd.to_numeric(df["id_dipendente"], errors="coerce").round(0).astype("Int64")
+    )
+    df["nome"] = df["nome"].astype("string").str.strip().str.lower().str.capitalize()
+    df["cognome"] = (
+        df["cognome"].astype("string").str.strip().str.lower().str.capitalize()
+    )
+    df["email"] = df["email"].astype("string").str.strip().str.lower()
     df["data_di_assunzione"] = pd.to_datetime(
         df["data_di_assunzione"],
         format="mixed",
@@ -47,4 +67,5 @@ def df_cleaning_imputation():
     df["cognome"] = df["cognome"].fillna("Non Specificato")
     df["email"] = df["email"].fillna("Non Specificato")
 
-    return df
+    present_cols = [col for col in DIPENDENTE_COLUMNS if col in df.columns]
+    return df[present_cols]
