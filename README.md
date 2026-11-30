@@ -19,27 +19,47 @@ pip install -r file_requirements.txt
 Nel proprio file .env inserire:
 
 DB_USER= Lo username del proprio database
+
 DB_PASSWORD= La password del database
+
 DB_HOST= L'host del proprio database
+
 DB_PORT= Il numero di port
+
 DB_NAME= Il Nome
+
 INPUT_FILE_PATH= Il percorso della cartella dalla quale voler attingere i file da inserire nel processo ETL
 
 # Struttura del progetto
 
 main.py — avvio del flusso principale e del menu interattivo
+
 data/ — cartella dedicata ai file di dati di input
+
 notebook/ — cartella contenente i notebook Jupyter
+
 output/ — cartella di destinazione per i file e i grafici generati
+
 sql/
+
     charts/ — contiene analisi_esplorativa.py con le funzioni per creare i grafici
+    
     crud/ — contiene aggiungi_dipendente.sql, cerca_dipendente.sql, dipendenti_reparto.sql, media_stipendi.sql, ordina_dipendenti.sql e update_stipendi.sql
+    
     helper/ — contiene view_runner.py per eseguire le query sulle viste
+    
     view/ — contiene v_assunzioni_anno.sql, v_distribuzione_reparto.sql e v_stipendio_medio_reparto.sql
+    
 src/
+
     data_extraction.py — estrazione e unione dei file di origine
+    
     data_loading.py — caricamento dei dati trasformati su PostgreSQL
+    
     data_transformation.py — pulizia e imputazione dei dati
+    
     db_connection.py — configurazione e apertura della connessione al database
+    
 file_requirements.txt — elenco delle dipendenze Python del progetto
+
 prodotti.csv — file CSV presente nella root del progetto
