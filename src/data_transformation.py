@@ -69,3 +69,61 @@ def df_cleaning_imputation() -> pd.DataFrame:
 
     present_cols = [col for col in DIPENDENTE_COLUMNS if col in df.columns]
     return df[present_cols]
+
+
+def valida_dati_dipendenti(
+    df: pd.DataFrame,
+    ids_dipartimento_validi: set[int] | None = None,
+) -> tuple[pd.DataFrame, list[str]]:
+    avvisi: list[str] = []
+    colonne_richieste = {
+        "id_dipendente",
+        "nome",
+        "cognome",
+        "data_di_assunzione",
+        "stipendio",
+        "id_dipartimento",
+    }
+    mancanti = colonne_richieste - set(df.columns)
+    if mancanti:
+        raise ValueError(f"Colonne mancanti nei dati estratti: {sorted(mancanti)}")
+
+    pulito = df.copy()
+
+    n_duplicati = int(pulito.duplicated(subset=["id_dipendente"]).sum())
+    if n_duplicati > 0:
+        avvisi.append(
+            f"Trovati {n_duplicati} record duplicati su 'id_dipendente': mantenuta l'ultima occorrenza."
+        )
+        pulito = pulito.drop_duplicates(subset=["id_dipendente"], keep="last")
+
+    stipendi_num = pd.to_numeric(pulito["stipendio"], errors="coerce")
+    mask_stipendio_non_valido = stipendi_num.notna() & (stipendi_num <= 0)
+    if mask_stipendio_non_valido.any():
+        count_bad = int(mask_stipendio_non_valido.sum())
+        avvisi.append(
+            f"Trovati {count_bad} dipendenti con stipendio <= 0: impostati a NaN."
+        )
+        pulito.loc[mask_stipendio_non_valido, "stipendio"] = None
+
+    oggi = pd.Timestamp.today().normalize()
+    date_assunzione = pd.to_datetime(pulito["data_di_assunzione"], errors="coerce")
+    mask_data_futura = date_assunzione.notna() & (date_assunzione > oggi)
+    if mask_data_futura.any():
+        count_fut = int(mask_data_futura.sum())
+        avvisi.append(
+            f"Trovate {count_fut} date di assunzione future (> {oggi.date()}): impostate a NaT."
+        )
+        pulito.loc[mask_data_futura, "data_di_assunzione"] = pd.NaT
+
+    if ids_dipartimento_validi is not None:
+        mask_dept_ignoto = pulito["id_dipartimento"].notna() & (
+            ~pulito["id_dipartimento"].isin(ids_dipartimento_validi)
+        )
+        if mask_dept_ignoto.any():
+            count_dept = int(mask_dept_ignoto.sum())
+            avvisi.append(
+                f"Trovati {count_dept} record con 'id_dipartimento' assente nella tabella dipartimento."
+            )
+
+    return pulito, avvisi

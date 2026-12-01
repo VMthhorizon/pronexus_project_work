@@ -3,8 +3,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Iterator
 
+import pandas as pd
 from psycopg2 import Error
 from psycopg2.extensions import cursor
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
@@ -15,11 +18,14 @@ from sql.charts.analisi_esplorativa import (
 )
 from sql.helper.view_runner import run_view_queries
 from src.data_loading import load_df_to_db
-from src.data_transformation import df_cleaning_imputation
+from src.data_transformation import df_cleaning_imputation, valida_dati_dipendenti
 from src.db_connection import connect_db
+from src.ml_report import genera_report_ml
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CRUD_DIR = PROJECT_ROOT / "sql" / "crud"
+SQL_DIR = PROJECT_ROOT / "sql"
+OUTPUT_DIR = PROJECT_ROOT / "output"
 VIEWS_CANDIDATE_DIRS = [
     PROJECT_ROOT / "sql" / "view",
     PROJECT_ROOT / "sql",
@@ -49,6 +55,81 @@ def ensure_views(engine: Engine) -> None:
             sql_text = sql_file.read_text(encoding="utf-8").strip()
             if sql_text:
                 conn.execute(text(sql_text))
+
+
+def run_advanced_sql_queries(engine: Engine) -> None:
+    sql_file = SQL_DIR / "query_analitiche_avanzate.sql"
+    if not sql_file.exists():
+        print("[WARN] File query_analitiche_avanzate.sql non trovato.")
+        return
+
+    raw_sql = sql_file.read_text(encoding="utf-8").strip()
+    statements = [stmt.strip() for stmt in raw_sql.split(";") if stmt.strip()]
+
+    with engine.connect() as conn:
+        for idx, stmt in enumerate(statements, start=1):
+            df_res = pd.read_sql(text(stmt), conn)
+            print(f"\n--- Query analitica avanzata #{idx} ---")
+            print(df_res.to_string(index=False))
+
+
+def run_ml_report_pipeline(engine: Engine, out_dir: Path) -> None:
+    query_ml = """
+    SELECT
+        emp.id_dipendente,
+        emp.data_di_assunzione,
+        emp.stipendio,
+        COALESCE(d.reparto, 'Non assegnato') AS reparto
+    FROM dipendente AS emp
+    LEFT JOIN dipartimento AS d
+        ON emp.id_dipartimento = d.id_dipartimento
+    WHERE emp.stipendio IS NOT NULL
+      AND emp.data_di_assunzione IS NOT NULL;
+    """
+    df_ml = pd.read_sql(text(query_ml), engine)
+    if len(df_ml) < 4:
+        print("[WARN] Dati insufficienti per addestrare il modello ML.")
+        return
+
+    oggi = pd.Timestamp.today().normalize()
+    df_ml["data_di_assunzione"] = pd.to_datetime(df_ml["data_di_assunzione"])
+    df_ml["anzianita_anni"] = (
+        (oggi - df_ml["data_di_assunzione"]).dt.days / 365.25
+    ).round(2)
+
+    mediana_stipendio = float(df_ml["stipendio"].median())
+    y = (df_ml["stipendio"] > mediana_stipendio).astype(int)
+    X = pd.get_dummies(
+        df_ml[["reparto", "anzianita_anni"]],
+        columns=["reparto"],
+        drop_first=True,
+        dtype=int,
+    )
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.30,
+        random_state=42,
+        stratify=y if y.nunique() > 1 else None,
+    )
+
+    model = LogisticRegression(random_state=42)
+    model.fit(X_train, y_train)
+
+    report_path = out_dir / "report_modello_ml.txt"
+    report_text = genera_report_ml(
+        model=model,
+        X_train=X_train,
+        X_test=X_test,
+        y_train=y_train,
+        y_test=y_test,
+        feature_names=X.columns,
+        mediana_stipendio=mediana_stipendio,
+        output_path=report_path,
+    )
+    print(f"\nReport ML salvato in: {report_path}")
+    print(report_text)
 
 
 @contextmanager
@@ -228,7 +309,18 @@ def main() -> None:
     engine = connect_db()
 
     cleaned_df = df_cleaning_imputation()
-    load_df_to_db(df=cleaned_df, engine=engine, if_exists="append")
+    ids_dept = set(
+        pd.read_sql(text("SELECT id_dipartimento FROM dipartimento"), engine)[
+            "id_dipartimento"
+        ]
+        .dropna()
+        .astype(int)
+    )
+    validated_df, avvisi = valida_dati_dipendenti(cleaned_df, ids_dept)
+    for avviso in avvisi:
+        print(f"[AVVISO ETL] {avviso}")
+
+    load_df_to_db(df=validated_df, engine=engine, if_exists="append")
 
     ensure_views(engine)
     run_view_queries(
@@ -239,11 +331,14 @@ def main() -> None:
             "v_assunzioni_anno",
         ],
     )
+    run_advanced_sql_queries(engine)
 
-    out_dir = Path("output/charts")
-    plot_stipendio_medio_reparto(engine, out_dir / "stipendio_medio_reparto.png")
-    plot_distribuzione_reparto(engine, out_dir / "distribuzione_reparto.png")
-    plot_assunzioni_anno(engine, out_dir / "assunzioni_anno.png")
+    charts_dir = OUTPUT_DIR / "charts"
+    plot_stipendio_medio_reparto(engine, charts_dir / "stipendio_medio_reparto.png")
+    plot_distribuzione_reparto(engine, charts_dir / "distribuzione_reparto.png")
+    plot_assunzioni_anno(engine, charts_dir / "assunzioni_anno.png")
+
+    run_ml_report_pipeline(engine, OUTPUT_DIR)
 
     run_menu(engine)
 
