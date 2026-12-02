@@ -1,0 +1,28 @@
+=================================================================
+REPORT AUTOMATICO - MODELLO REGRESSIONE LOGISTICA (STIPENDIO)
+=================================================================
+Data generazione : 2026-12-02 11:37:38
+Soglia mediana   : 1350.00 EUR
+Campioni train   : 4 (classe 1: 2, classe 0: 2)
+Campioni test    : 3 (classe 1: 1, classe 0: 2)
+
+--- METRICHE SUL TEST SET ---
+Accuracy         : 66.67%
+Precision        : 0.00%
+Recall           : 0.00%
+F1-score         : 0.00%
+
+--- PARAMETRI DEL MODELLO ---
+Intercetta (bias): -1.2945
+         feature  coefficiente  odds_ratio
+      reparto_IT        0.4831      1.6211
+  anzianita_anni        0.1797      1.1969
+      reparto_HR       -0.2214      0.8014
+reparto_Engineer       -0.2618      0.7697
+
+--- DETTAGLIO PREDIZIONI SUL TEST SET ---
+   reale  predetto  prob_sopra_mediana     esito
+0      1         0              0.4756    ERRATO
+1      0         0              0.3064  CORRETTO
+2      0         0              0.3078  CORRETTO
+=================================================================
