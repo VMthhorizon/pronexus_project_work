@@ -1,3 +1,5 @@
+# Gestionale Aziendale - Pipeline ETL, Analisi Esplorativa SQL e Modello LLM
+
 # Di cosa si occupa il progetto
 
 Il progetto (pronexus_project_work) è una pipeline ETL in Python e PostgreSQL che estrae, pulisce e carica i dati all'interno di un database relazionale, 
