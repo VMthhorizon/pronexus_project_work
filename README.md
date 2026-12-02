@@ -1,3 +1,5 @@
+# Gestionale Aziendale - Pipeline ETL, Analisi Esplorativa SQL e Modello LLM
+
 # Di cosa si occupa il progetto
 
 Il progetto (pronexus_project_work) è una pipeline ETL in Python e PostgreSQL che estrae, pulisce e carica i dati all'interno di un database relazionale, 
@@ -18,7 +20,7 @@ pip install -r file_requirements.txt
 # Configura le impostazioni per la connessione e la directory per l'output dei grafici 
 Nel proprio file .env inserire:
 
-DB_USER= Lo username del proprio database
+DB_USER= L'username del proprio database
 
 DB_PASSWORD= La password del database
 
