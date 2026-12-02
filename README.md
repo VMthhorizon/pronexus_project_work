@@ -20,7 +20,7 @@ pip install -r file_requirements.txt
 # Configura le impostazioni per la connessione e la directory per l'output dei grafici 
 Nel proprio file .env inserire:
 
-DB_USER= Lo username del proprio database
+DB_USER= L'username del proprio database
 
 DB_PASSWORD= La password del database
 
