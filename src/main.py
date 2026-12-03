@@ -21,6 +21,7 @@ from src.data_loading import load_df_to_db
 from src.data_transformation import df_cleaning_imputation, valida_dati_dipendenti
 from src.db_connection import connect_db
 from src.ml_report import genera_report_ml
+from src.openai_implementation import interroga_hr_con_ai
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CRUD_DIR = PROJECT_ROOT / "sql" / "crud"
@@ -273,6 +274,7 @@ def build_menu_actions(engine: Engine) -> dict[int, Callable[[], None]]:
         4: lambda: dipendenti_reparto(engine),
         5: lambda: media_stipendi(engine),
         6: lambda: update_stipendi(engine),
+        7: interroga_hr_con_ai,
     }
 
 
@@ -285,7 +287,8 @@ def run_menu(engine: Engine) -> None:
         "3 - Visualizza dipendenti e relativo reparto\n"
         "4 - Cerca i dipendenti di un reparto\n"
         "5 - Media stipendi per reparto\n"
-        "6 - Aggiorna stipendi assunti nel 2020 (+5%)\n"
+        "6 - Aggiorna stipendi assunti nel 2020 del 5%\n"
+        "7 - Richiedi dei dati in merito alle risorse dell'azienda relative ai dipendentis\n"
         "0 - Esci\n> "
     )
     while True:

@@ -1,7 +1,11 @@
 =================================================================
 REPORT AUTOMATICO - MODELLO REGRESSIONE LOGISTICA (STIPENDIO)
 =================================================================
+<<<<<<< HEAD
 Data generazione : 2026-12-02 11:37:38
+=======
+Data generazione : 2026-12-03 14:35:02
+>>>>>>> 34abf217fa99151dfd3aaca821e031932d8623b0
 Soglia mediana   : 1350.00 EUR
 Campioni train   : 4 (classe 1: 2, classe 0: 2)
 Campioni test    : 3 (classe 1: 1, classe 0: 2)
