@@ -10,6 +10,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
+from src.data_loading import salva_dipendenti_puliti_csv
 
 from sql.charts.analisi_esplorativa import (
     plot_assunzioni_anno,
@@ -288,7 +289,7 @@ def run_menu(engine: Engine) -> None:
         "4 - Cerca i dipendenti di un reparto\n"
         "5 - Media stipendi per reparto\n"
         "6 - Aggiorna stipendi assunti nel 2020 del 5%\n"
-        "7 - Richiedi dei dati in merito alle risorse dell'azienda relative ai dipendentis\n"
+        "7 - Richiedi dei dati in merito alle risorse dell'azienda relative ai dipendenti\n"
         "0 - Esci\n> "
     )
     while True:
@@ -320,6 +321,7 @@ def main() -> None:
         .astype(int)
     )
     validated_df, avvisi = valida_dati_dipendenti(cleaned_df, ids_dept)
+    salva_dipendenti_puliti_csv(validated_df, OUTPUT_DIR)
     for avviso in avvisi:
         print(f"[AVVISO ETL] {avviso}")
 

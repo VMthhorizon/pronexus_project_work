@@ -97,12 +97,15 @@ def valida_dati_dipendenti(
         )
         pulito = pulito.drop_duplicates(subset=["id_dipendente"], keep="last")
 
+    soglia_stipendio_max = 7000
     stipendi_num = pd.to_numeric(pulito["stipendio"], errors="coerce")
-    mask_stipendio_non_valido = stipendi_num.notna() & (stipendi_num <= 0)
+    mask_stipendio_non_valido = stipendi_num.notna() & (
+        (stipendi_num <= 0) | (stipendi_num >= soglia_stipendio_max)
+    )
     if mask_stipendio_non_valido.any():
         count_bad = int(mask_stipendio_non_valido.sum())
         avvisi.append(
-            f"Trovati {count_bad} dipendenti con stipendio <= 0: impostati a NaN."
+            f"Trovati {count_bad} dipendenti con stipendio <= 0 o >= {soglia_stipendio_max:g}: impostati a NaN."
         )
         pulito.loc[mask_stipendio_non_valido, "stipendio"] = None
 
@@ -123,7 +126,8 @@ def valida_dati_dipendenti(
         if mask_dept_ignoto.any():
             count_dept = int(mask_dept_ignoto.sum())
             avvisi.append(
-                f"Trovati {count_dept} record con 'id_dipartimento' assente nella tabella dipartimento."
+                f"Rimossi {count_dept} record con 'id_dipartimento' assente nella tabella dipartimento."
             )
+            pulito = pulito[~mask_dept_ignoto].copy()
 
     return pulito, avvisi

@@ -2,6 +2,8 @@ import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.engine import Engine
+from pathlib import Path
+from datetime import datetime
 
 from src.data_transformation import DIPENDENTE_COLUMNS, df_cleaning_imputation
 from src.db_connection import connect_db
@@ -85,3 +87,21 @@ def load_df_to_db(
 
     except Exception as e:
         print(f"ERRORE di connessione o scrittura: {e}")
+
+
+def salva_dipendenti_puliti_csv(
+    df: pd.DataFrame,
+    output_dir: Path,
+    base_name: str = "dipendenti_corretti",
+) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    file_path = output_dir / f"{base_name}_{timestamp}.csv"
+
+    counter = 1
+    while file_path.exists():
+        file_path = output_dir / f"{base_name}_{timestamp}_{counter}.csv"
+        counter += 1
+
+    df.to_csv(file_path, index=False, encoding="utf-8")
+    return file_path

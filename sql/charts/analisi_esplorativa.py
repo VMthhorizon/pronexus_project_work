@@ -75,20 +75,28 @@ def plot_assunzioni_anno(engine: Engine, output_path: Path) -> None:
     if df.empty:
         return
 
+    df = df.sort_values("anno")
     years = df["anno"].astype(int).tolist()
     counts = df["totale_assunzioni"].astype(int).tolist()
 
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(10, 5))
     ax.plot(years, counts, marker="o")
     ax.set_title("Assunzioni per anno")
     ax.set_xlabel("Anno")
     ax.set_ylabel("Numero assunzioni")
-    ax.set_xticks(years)
+
+    step = max(1, len(years) // 10)
+    shown_years = years[::step]
+    if years[-1] not in shown_years:
+        shown_years.append(years[-1])
+
+    ax.set_xticks(shown_years)
+    ax.set_xticklabels([str(y) for y in shown_years], rotation=45, ha="right")
     ax.grid(True, linestyle="--", alpha=0.5)
     plt.tight_layout()
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    plt.savefig(output_path)
+    plt.savefig(output_path, dpi=150)
     plt.close(fig)
 
 

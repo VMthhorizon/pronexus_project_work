@@ -1,10 +1,61 @@
 id_dipendente,nome,cognome,email,data_di_assunzione,stipendio,id_dipartimento
-9,Luca,Sordi,luca@gmail.com,2022-01-12,1400.00,1
-10,Paolo,Sordi,Paolo@gmail.com,2023-01-12,1350.00,2
-11,Andrea,Sordi,Andrea@gmail.com,2024-01-12,1100.00,3
-12,Fabrizio,Sordi,Fabrizio@gmail.com,2022-10-10,700.00,3
-13,Giovanni,Izzo,Giovanni@gmail.com,2014-11-08,2200.00,2
-14,Vincenzo,Esposito,Vincenzo@gmail.com,2020-04-05,2500.00,5
-15,Roberto,Fumagalli,Roberto@gmail.com,2013-09-24,1600.00,5
-16,Riccardo,Bianchi,Riccardo@gmail.com,2002-12-11,1800.00,5
-17,Eleonora,Borghi,ele@gmail.com,2018-03-20,1400.00,
+18,Tommaso,Gentile,tommaso.gentile@icloud.com,2009-05-15,1450.00,2
+19,Arianna,Rinaldi,arianna.rinaldi@yahoo.it,2015-11-21,1100.00,1
+20,Nicola,COLOMBO,nicola.colombo@gmail.com,2017-01-19,n/a,5
+21,Sofia,COSTA, sofia.costa@gmail.com ,2006-09-22,1100.00,3
+22,Matteo,Colombo,matteo.colombo@icloud.com,2008-05-20,4000.00,1
+23,Matteo,Ferrari,matteo.ferrari@gmail.com,2005-09-20,3700.00,-1
+24,Arianna,Martinelli ,arianna.martinelli@outlook.com,2017-04-11,n/a,3
+25, Matteo,Mariani,matteo.mariani@outlook.com,2008-13-15,3700.00,1
+26,Greta,Caruso,greta.caruso@libero.it,2010-05-08,2200.00,1
+27,Arianna,Marchetti,arianna.marchetti@hotmail.it,19/06/2011, 1300.00 ,2
+28,Elisa,De Luca,elisa.deluca@icloud.com,2020-05-31,3000.00,3
+29,Martina,De Luca,martina.deluca@yahoo.it,2011-10-03,1450.00,2
+30,Giulia,Gatti,giulia.gatti@libero.it,2012-09-07,1150.00,1
+31,Pietro,Martinelli,pietro.martinelli@icloud.com,2015-06-08,1600.00,3
+32,Pietro,Pellegrini,pietro.pellegrini@gmail,2008-03-21,3250.00,2.0
+33,Gabriele ,Costa,gabriele.costa@yahoo.it,2007-06-10,3900.00,5
+34,Alessandro,Russo,alessandro.russo@hotmail.it,2009-03-31,1400.00,1
+35,SIMONE,Martinelli,SIMONE.MARTINELLI@GMAIL.COM,2025-11-19,2300.00,1
+36,Chiara,Rinaldi ,chiara.rinaldi@gmial.com,2020-05-09,n/a,2
+37,MARTINA,Gallo ,martina.gallo@libero.it,2025-02-19,1350.00,Vendite
+38,Giullia,Colombo,giulia.colombo@libero.it,2025-01-06,1400.00,
+39,Elena,Moretti,elena.moretti@libero.it,2024-03-01,950.00,5
+40,Filippo,Longo,filippo.longo@yahoo.it,2007-05-05,2350.00,3
+41,Elena,Longo,elena.longo@gmail,2021-05-03,99999.00,
+42,Pietro,Marino,pietro.marino..libero.it,2015-12-28,2000.00,
+43,CHRISTIAN, De Luca,christian.deluca@yahoo.it,2015-03-07,4150.00,2
+44,Arianna,Marino ,arianna.marino..hotmail.it,2006-03-23,1050.00,1
+45,Lorenzo,Marchetti ,lorenzo.marchetti@outlook.com,23-02-2006,99999.00,
+46,Marco ,Caruso,marco.caruso@libero.it,03-11-2005, 3300.00 ,3
+47,Martina,Rinaldi,martina.rinaldi@yahoo.it,2016-07-31,1700.00,1
+48,Edoardo,Costa,edoardo.costa@yahoo.it,2023-06-24,1050.00,2
+49,Chiara,Ferrari,chiara.ferrari@libero.it,2014-04-23,1450.00,5
+50,Giulia,Ricci,giulia.ricci@gmial.com,2020-12-03,3300.00,5
+51,Gabriele,Marchetti,gabriele.marchetti@yahoo.it,2010-03-10,4050.00,2
+52,Martina,Martinelli,martina.martinelli@gmail.com,2014-11-22,-1600.00,2.0
+53,Fillippo,Rinaldi, filippo.rinaldi@icloud.com , 2010-01-02 ,99999.00,3
+54,Beatrice,Rinaldi,beatrice.rinaldi@yahoo.it,2013-05-15,0.00,Vendite
+55,Matteo , Rinaldi,matteo.rinaldi@outlook.com,2017-01-30,2500.00,3
+56,Noemii,Costa,noemi.costa..yahoo.it,2006-07-32,n/a,2.0
+57,Daniele,Ricci,daniele.ricci@hotmail.it,2023-12-31,n/a,0
+58,Beatrice ,Vitale,beatrice.vitale@gmail.com,2019-08-11,0.00,3
+59, Greta,Greco,greta.greco@libero.it,2024-05-05,3550.00,1
+60,Francesca,Conti,francesca.conti@gmial.com,2020-01-09,-1100.00,2
+61,Valentina,Gentile,valentina.gentile@outlook.com,2017-07-03,n/a,1
+62,Camilla,Russo,camilla.russo@gmail.com,2007-09-16,3800.00,5
+63, Arianna,Gentile,arianna.gentile.icloud.com,2023-08-28,1350.00,5
+64,Tommaso,Pellegrini,tommaso.pellegrini@outlook.com,2021-03-27,3400.00,3
+65, Elisa,RUSSO,elisa.russo@icloud.com,2017-04-32,1850.00,Vendite
+66,ARIANNA,Rossi,arianna.rossi@icloud.com,2016-10-08,99999.00,Vendite
+67,Arianna ,Fontana,arianna.fontana@yahoo.it,2014-07-04,3900.00,
+68,Greta,Rinaldi,greta.rinaldi.libero.it,17/01/2021,2500.00,2.0
+69,greta,Lombardi,greta.lombardi@hotmail.it,2025-11-18,1250.00,5
+70,Elisa,Conti,elisa.conti@outlook.com,2010-06-28,1400.00,1
+71,Davide,Costa,davide.costa@libero.it,2015-09-26,1000.00,5
+72,Noemi,Colombo,noemi.colombo@outlook.com,2015-09-01,2600.00,1
+73,Sofia,Ferraro,sofia.ferraro@outlook.com,2012-04-11,-2400.00,5
+74,Elisaa,Marchetti,elisa.marchetti@icloud.com,2014-06-27,950.00,0
+75,Greta,fontana,greta.fontana@outlook.com,2006-04-27,99999.00,1
+76,VALENTINA,Marchetti,valentina.marchetti@yahoo.it,2023-08-08,99999.00,2
+77,Daniele,LONGO,daniele.longo@gmail,2022-07-24,3900.00,3

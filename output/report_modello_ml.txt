@@ -1,32 +1,41 @@
 =================================================================
 REPORT AUTOMATICO - MODELLO REGRESSIONE LOGISTICA (STIPENDIO)
 =================================================================
-<<<<<<< HEAD
-Data generazione : 2026-12-02 11:37:38
-=======
-Data generazione : 2026-12-03 14:35:02
->>>>>>> 34abf217fa99151dfd3aaca821e031932d8623b0
-Soglia mediana   : 1350.00 EUR
-Campioni train   : 4 (classe 1: 2, classe 0: 2)
-Campioni test    : 3 (classe 1: 1, classe 0: 2)
+Data generazione : 2026-12-03 22:59:27
+Soglia mediana   : 1650.00 EUR
+Campioni train   : 33 (classe 1: 17, classe 0: 16)
+Campioni test    : 15 (classe 1: 7, classe 0: 8)
 
 --- METRICHE SUL TEST SET ---
-Accuracy         : 66.67%
-Precision        : 0.00%
-Recall           : 0.00%
-F1-score         : 0.00%
+Accuracy         : 33.33%
+Precision        : 28.57%
+Recall           : 28.57%
+F1-score         : 28.57%
 
 --- PARAMETRI DEL MODELLO ---
-Intercetta (bias): -1.2945
-         feature  coefficiente  odds_ratio
-      reparto_IT        0.4831      1.6211
-  anzianita_anni        0.1797      1.1969
-      reparto_HR       -0.2214      0.8014
-reparto_Engineer       -0.2618      0.7697
+Intercetta (bias): -0.8845
+              feature  coefficiente  odds_ratio
+           reparto_IT        0.2856      1.3306
+reparto_Non assegnato        0.1048      1.1105
+       anzianita_anni        0.0792      1.0824
+           reparto_HR       -0.0552      0.9463
+     reparto_Engineer       -0.1478      0.8626
 
 --- DETTAGLIO PREDIZIONI SUL TEST SET ---
-   reale  predetto  prob_sopra_mediana     esito
-0      1         0              0.4756    ERRATO
-1      0         0              0.3064  CORRETTO
-2      0         0              0.3078  CORRETTO
+    reale  predetto  prob_sopra_mediana     esito
+0       1         0              0.4976    ERRATO
+1       1         1              0.6269  CORRETTO
+2       0         1              0.7390    ERRATO
+3       0         0              0.3391  CORRETTO
+4       1         0              0.3837    ERRATO
+5       1         0              0.3347    ERRATO
+6       0         1              0.5683    ERRATO
+7       0         1              0.5651    ERRATO
+8       1         0              0.3991    ERRATO
+9       0         0              0.3457  CORRETTO
+10      0         1              0.5286    ERRATO
+11      0         1              0.6108    ERRATO
+12      1         1              0.5952  CORRETTO
+13      0         0              0.3096  CORRETTO
+14      1         0              0.4371    ERRATO
 =================================================================
